@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Joko TV - تثبيت التطبيق</title>
+
+    <!-- إعدادات شاشة آيفون PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Joko TV">
+    <link rel="apple-touch-icon" href="https://ezidicoding.github.io/ezimovies.com/favicon.ico">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1c1c1e 0%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .app-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #e50914, #8b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.4);
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #8e8e93;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        /* زر التثبيت بنمط آبل */
+        .install-btn {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .install-btn:active {
+            transform: scale(0.97);
+            background-color: #e5e5ea;
+        }
+
+        .install-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: #000000;
+        }
+
+        /* النافذة المنبثقة للآيفون */
+        .ios-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 999;
+        }
+
+        .ios-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #1c1c1e;
+            width: 100%;
+            max-width: 450px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 30px 24px 40px;
+            text-align: center;
+            position: relative;
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ios-modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 18px 0;
+            background: #2c2c2e;
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 15px;
+        }
+
+        .step-num {
+            background: #ffffff;
+            color: #000;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            background: transparent;
+            color: #0a84ff;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- شعار التطبيق -->
+        <div class="app-logo">J</div>
+        <h1>Joko TV</h1>
+        <p>قم بتثبيت التطبيق على جهاز الآيفون للوصول السريع</p>
+
+        <!-- زر التثبيت مع علامة أبل -->
+        <button class="install-btn" id="installBtn">
+            <svg viewBox="0 0 170 170">
+                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.69-7.85-11.97-14.42-5.74-8.71-10.22-18.49-13.43-29.33-3.21-10.84-4.82-21.37-4.82-31.59 0-14.59 3.65-26.69 10.95-36.31 7.3-9.62 16.59-14.53 27.87-14.75 4.8 0 10.15 1.25 16.05 3.75 5.91 2.5 9.77 3.75 11.6 3.75 1.57 0 5.63-1.32 12.18-3.96 6.55-2.64 12.18-3.83 16.9-3.57 12.38.64 22.42 5.09 30.12 13.34-10.85 6.64-16.14 15.71-15.86 27.22.28 9.07 3.84 16.71 10.67 22.92 6.84 6.21 15.1 9.79 24.79 10.74-2.22 6.94-5.06 14.18-8.52 21.72zM119.22 31.84c0-7.39 2.66-14.28 7.98-20.67 5.32-6.39 11.83-10.36 19.53-11.17.21 1.07.32 2.05.32 2.94 0 7.38-2.73 14.37-8.19 20.97-5.46 6.59-12.03 10.39-19.7 11.4-.07-1.14-.11-2.2-.11-3.19z"/>
+            </svg>
+            <span>تثبيت التطبيق | Install App</span>
+        </button>
+    </div>
+
+    <!-- نافذة إرشادية لطريقة الإضافة بالآيفون -->
+    <div class="ios-modal" id="iosModal">
+        <div class="modal-content">
+            <h2 style="font-size: 20px; margin-bottom: 8px;">إضافة Joko TV للشاشة</h2>
+            <p style="font-size: 14px; margin-bottom: 15px;">اتبع الخطوات التالية في متصفح سفاري (Safari):</p>
+
+            <div class="step-item">
+                <span class="step-num">1</span>
+                <span>اضغط على زر المشاركة <strong>(Share)</strong> أسفل الشاشة ⎋.</span>
+            </div>
+
+            <div class="step-item">
+                <span class="step-num">2</span>
+                <span>مرر للأسفل واختر <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</span>
+            </div>
+
+            <div class="step-item">
+                <span class="step-num">3</span>
+                <span>تأكد من الاسم <strong>Joko TV</strong> ثم اضغط <strong>"إضافة" (Add)</strong>.</span>
+            </div>
+
+            <button class="install-btn" style="background:#e50914; color:#fff; margin-top:10px;" onclick="goToApp()">
+                الانتقال للموقع مباشرة
+            </button>
+
+            <button class="close-btn" id="closeBtn">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        const TARGET_URL = "https://ezidicoding.github.io/ezimovies.com/";
+        const installBtn = document.getElementById('installBtn');
+        const iosModal = document.getElementById('iosModal');
+        const closeBtn = document.getElementById('closeBtn');
+
+        installBtn.addEventListener('click', () => {
+            // التحقق إذا كان المستخدم على جهاز iOS
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isIOS) {
+                // إظهار خطوات التثبيت الخاصة بالآيفون
+                iosModal.classList.add('active');
+            } else {
+                // للأجهزة الأخرى يتم التوجيه للموقع مباشرة
+                window.location.href = TARGET_URL;
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            iosModal.classList.remove('active');
+        });
+
+        // إغلاق النافذة عند الضغط خارجها
+        iosModal.addEventListener('click', (e) => {
+            if (e.target === iosModal) {
+                iosModal.classList.remove('active');
+            }
+        });
+
+        function goToApp() {
+            window.location.href = TARGET_URL;
+        }
+    </script>
+</body>
+</html>
